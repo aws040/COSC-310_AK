@@ -1,16 +1,19 @@
 package main;
 
-import org.jetbrains.annotations.NotNull;
 import practice.SolarEntropyGenerator;
 import project.*;
 
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.net.URISyntaxException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.SecureRandom;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -20,7 +23,13 @@ import java.util.Scanner;
  */
 public class Main {
 	public static void main(String[] args) {
-		p4_sorting();
+		long time = System.currentTimeMillis();
+		matrix();
+		System.out.println("Time taken in ms: " + (System.currentTimeMillis() - time) + " ms");
+		//HNE = EST, HAE = EDT, prints in French local for me because I have a French operating system.
+		ZonedDateTime now = ZonedDateTime.now(ZoneId.of("America/New_York"));
+		DateTimeFormatter fmt = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS zzz");
+		System.out.println("Current Eastern Time: " + now.format(fmt));
     }
 
 	/**
@@ -169,6 +178,9 @@ public class Main {
 				s.printStackTrace();
 			}
 		}
+		/*
+		 * Video Url: https://frostburg.instructuremedia.com/embed/a621c22b-fbd3-43a5-b127-b216ae19777b
+		 */
 	}
 
 	/**
@@ -177,7 +189,7 @@ public class Main {
 	 * @return the parent directory of the folder containing the project files
 	 * @throws URISyntaxException if it was unable to properly get the URI and use it
 	 */
-	public static @NotNull Path localPath() throws URISyntaxException {
+	public static Path localPath() throws URISyntaxException {
 		Path currentPath = Paths.get(Main.class.getProtectionDomain().getCodeSource().getLocation().toURI());
 		Path parentDir = currentPath.getParent().getParent();
 		String pathStr = currentPath.toString();
@@ -186,5 +198,17 @@ public class Main {
 		}
 		System.out.println(parentDir.toString());
 		return currentPath;
+	}
+
+	/**
+	 * I'm winning this competition for speed!!!! No matter what!!!!
+	 */
+	public static void matrix() {
+		matrixComp matrix = new matrixComp();
+		try {
+			matrix.multiplyMatrices("../MM_RegularSample_Input.txt");
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 	}
 }
