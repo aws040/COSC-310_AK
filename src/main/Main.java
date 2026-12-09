@@ -3,17 +3,11 @@ package main;
 import practice.SolarEntropyGenerator;
 import project.*;
 
-
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.IOException;
+import java.io.*;
 import java.net.URISyntaxException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.SecureRandom;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -23,13 +17,7 @@ import java.util.Scanner;
  */
 public class Main {
 	public static void main(String[] args) {
-		long time = System.currentTimeMillis();
-		matrix();
-		System.out.println("Time taken in ms: " + (System.currentTimeMillis() - time) + " ms");
-		//HNE = EST, HAE = EDT, prints in French local for me because I have a French operating system.
-		ZonedDateTime now = ZonedDateTime.now(ZoneId.of("America/New_York"));
-		DateTimeFormatter fmt = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS zzz");
-		System.out.println("Current Eastern Time: " + now.format(fmt));
+		p5_ca();
     }
 
 	/**
@@ -202,6 +190,7 @@ public class Main {
 
 	/**
 	 * I'm winning this competition for speed!!!! No matter what!!!!
+	 * Update, I lost the competition of speed :(
 	 */
 	public static void matrix() {
 		matrixComp matrix = new matrixComp();
@@ -210,5 +199,30 @@ public class Main {
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
+	}
+
+	/**
+	 * Main method for P5_CA project.
+	 */
+	public static void p5_ca() {
+		P5_CA p5 = new P5_CA();
+		File inputFile = new File("../P5_CA_Input.txt");
+		File outputFile = new File("../P5_CA_Output.txt");
+
+        try (Scanner sc = new Scanner(inputFile); PrintWriter out = new PrintWriter(new FileWriter(outputFile))) {
+            p5.runArbitrage(sc, out);
+            System.out.println("Currency arbitrage results written to ../P5_CA_Output.txt");
+        } catch (FileNotFoundException e) {
+            try {
+                Path parentDir = localPath();
+                System.err.printf(
+                        "P5_CA_Input.txt was not found in parent directory. Place file in the %s folder and try again.%n",
+                        parentDir.getFileName().toString());
+            } catch (URISyntaxException s) {
+                s.printStackTrace();
+            }
+        } catch (IOException e) {
+            System.err.println("Error writing P5_CA_Output.txt: " + e.getMessage());
+        }
 	}
 }
